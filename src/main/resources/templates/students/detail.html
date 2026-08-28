@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Chi tiết - ' + ${student.fullName}">Chi tiết sinh viên</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <div class="brand-text">
+                <h1>Quản lý sinh viên</h1>
+                <p>Lab 12 · Spring MVC · IT3242</p>
+            </div>
+        </div>
+        <a class="btn btn-outline" th:href="@{/students/edit/{id}(id=${student.id})}" style="background:rgba(255,255,255,.15); color:#fff; border-color:rgba(255,255,255,.4);">✏️ Sửa</a>
+    </div>
+</div>
+
+<div class="page" style="max-width:760px;">
+
+    <div class="page-header">
+        <div>
+            <h2>Chi tiết sinh viên</h2>
+            <p class="subtitle">Thông tin đầy đủ của sinh viên trong hệ thống.</p>
+        </div>
+    </div>
+
+    <div class="card">
+
+        <div class="detail-hero">
+            <div class="detail-avatar" th:text="${#strings.substring(student.fullName,0,1)}">A</div>
+            <div>
+                <h2 th:text="${student.fullName}">Nguyễn Văn A</h2>
+                <p>ID #<span th:text="${student.id}">1</span> · <span class="code-chip" th:text="${student.studentCode}">SV00001</span></p>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <div class="label">Mã sinh viên</div>
+                <div class="value" th:text="${student.studentCode}">SV00001</div>
+            </div>
+            <div class="detail-item">
+                <div class="label">Lớp</div>
+                <div class="value"><span class="badge" th:text="${student.className}">IT3242</span></div>
+            </div>
+            <div class="detail-item full" style="grid-column: 1 / -1;">
+                <div class="label">Email</div>
+                <div class="value" th:text="${student.email}">a@example.com</div>
+            </div>
+        </div>
+
+        <div class="form-actions" style="margin: 0 24px 24px;">
+            <a class="btn btn-primary" th:href="@{/students/edit/{id}(id=${student.id})}">✏️ Sửa thông tin</a>
+            <a class="btn btn-danger-ghost" th:href="@{/students/delete/{id}(id=${student.id})}"
+               onclick="return confirm('Bạn có chắc muốn xóa sinh viên này?');">🗑️ Xóa</a>
+        </div>
+
+    </div>
+
+    <a class="back-link" th:href="@{/students}">← Quay lại danh sách</a>
+
+</div>
+
+</body>
+</html>

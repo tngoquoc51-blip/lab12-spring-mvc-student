@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Danh sách sinh viên</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <div class="brand-text">
+                <h1>Quản lý sinh viên</h1>
+                <p>Lab 12 · Spring MVC · IT3242</p>
+            </div>
+        </div>
+        <a class="btn btn-success" th:href="@{/students/create}">＋ Thêm sinh viên</a>
+    </div>
+</div>
+
+<div class="page">
+
+    <div class="page-header">
+        <div>
+            <h2>Danh sách sinh viên</h2>
+            <p class="subtitle">
+                <span th:text="${#lists.size(students)}">0</span> sinh viên
+                <span th:if="${!#strings.isEmpty(keyword)}">
+                    &middot; kết quả tìm kiếm cho "<b th:text="${keyword}"></b>"
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <div class="alert alert-success" th:if="${param.deleted != null}">
+        ✅ Đã xóa sinh viên khỏi danh sách thành công.
+    </div>
+    <div class="alert alert-danger" th:if="${param.notfound != null}">
+        ⚠️ Không tìm thấy sinh viên với ID đã yêu cầu (có thể đã bị xóa trước đó).
+    </div>
+
+    <div class="card">
+
+        <form class="search-bar" th:action="@{/students}" method="get">
+            <input type="text" name="keyword" placeholder="🔍 Tìm theo họ tên..." th:value="${keyword}">
+            <button type="submit" class="btn btn-outline">Tìm kiếm</button>
+            <a th:if="${!#strings.isEmpty(keyword)}" th:href="@{/students}" class="btn btn-outline">Xóa lọc</a>
+        </form>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Sinh viên</th>
+                <th>Mã SV</th>
+                <th>Email</th>
+                <th>Lớp</th>
+                <th style="text-align:right;">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sv : ${students}">
+                <td class="name-cell">
+                    <span class="avatar-chip" th:text="${#strings.substring(sv.fullName,0,1)}">A</span>
+                    <span th:text="${sv.fullName}">Nguyễn Văn A</span>
+                </td>
+                <td><span class="code-chip" th:text="${sv.studentCode}">SV00001</span></td>
+                <td th:text="${sv.email}">a@example.com</td>
+                <td><span class="badge" th:text="${sv.className}">IT3242</span></td>
+                <td>
+                    <div class="actions-cell" style="justify-content:flex-end;">
+                        <a class="btn btn-outline btn-sm" th:href="@{/students/{id}(id=${sv.id})}">Xem</a>
+                        <a class="btn btn-outline btn-sm" th:href="@{/students/edit/{id}(id=${sv.id})}">Sửa</a>
+                        <a class="btn btn-danger-ghost btn-sm"
+                           th:href="@{/students/delete/{id}(id=${sv.id})}"
+                           onclick="return confirm('Bạn có chắc muốn xóa sinh viên này?');">Xóa</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(students)}">
+            <div class="icon">🗂️</div>
+            <p th:if="${#strings.isEmpty(keyword)}">Chưa có sinh viên nào trong danh sách.</p>
+            <p th:unless="${#strings.isEmpty(keyword)}">Không tìm thấy sinh viên nào khớp với từ khóa.</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
